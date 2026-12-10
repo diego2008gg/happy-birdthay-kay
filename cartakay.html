@@ -1,0 +1,214 @@
+<title>Carta para Kay</title>
+<meta name="claude:search" content="Una carta de cumpleaños animada: un sobre que dice Para Kay la GOAT se abre al tocarlo, sale una carta que dice Happy Birthday Gordita, felices 17, y la pantalla se llena de flores. Tarjeta de cumpleaños digital, sobre interactivo, lluvia de flores.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap">
+<style>
+/* Layout: una sola escena centrada, de noche en un jardín; el sobre al centro y las flores llenan todo el lienzo detrás */
+:root{
+  --night:#2a0f24;
+  --night-2:#4a1838;
+  --paper:#fff6ee;
+  --env:#f4c6d2;
+  --env-dark:#e59ab0;
+  --ink:#5a1a3c;
+  --gold:#f7c948;
+  --f-script:"Pacifico","Brush Script MT",cursive;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --f-body:"Nunito",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{
+  background:radial-gradient(120% 90% at 50% 110%,var(--night-2),var(--night) 70%);
+  color:var(--paper);font-family:var(--f-body);overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  box-sizing:border-box;
+}
+#flowers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.stage{position:relative;z-index:1;height:100%;display:grid;place-items:center;}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:22px;width:min(380px,100%)}
+
+.envelope{position:relative;width:100%;aspect-ratio:3/2;max-width:100%;cursor:pointer;border:0;padding:0;background:none;
+  perspective:1000px;transition:transform .5s ease;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.envelope:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:8px}
+.envelope:not(.open):hover{transform:translateY(-4px) rotate(-1deg)}
+.back{position:absolute;inset:0;background:var(--env-dark);border-radius:8px}
+.letter{position:absolute;left:5%;right:5%;top:4%;height:93%;background:var(--paper);border-radius:6px;
+  z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;box-sizing:border-box;
+  background-image:repeating-linear-gradient(transparent 0 26px,rgba(229,154,176,.35) 26px 27px)}
+.letter h1{font-family:var(--f-script);font-weight:400;color:var(--ink);margin:0;font-size:clamp(22px,6.6vw,30px);line-height:1.2;text-wrap:balance}
+.letter .age{font-family:var(--f-hand);font-weight:700;color:#c2185b;font-size:clamp(20px,6vw,26px);line-height:1}
+.letter p{font-family:var(--f-hand);color:var(--ink);font-size:clamp(16px,4.5vw,19px);line-height:1.15;margin:0;max-width:30ch}
+.front{position:absolute;inset:0;z-index:3;border-radius:8px;overflow:hidden;pointer-events:none}
+.front::before{content:"";position:absolute;inset:0;background:var(--env);
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(90,26,60,.12) 50%) left/50% 100% no-repeat,
+  linear-gradient(to top left,transparent 49.6%,rgba(90,26,60,.12) 50%) right/50% 100% no-repeat}
+.to{position:absolute;left:0;right:0;bottom:12%;z-index:4;text-align:center;font-family:var(--f-hand);font-weight:700;color:var(--ink);
+  font-size:clamp(24px,7vw,34px);pointer-events:none;transition:opacity .3s}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:5;transform-origin:top;transition:transform .6s ease,z-index 0s .3s;
+  background:var(--env-dark);clip-path:polygon(0 0,100% 0,50% 100%);}
+.seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:6;width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff7a9c,#c2185b);box-shadow:inset 0 -3px 6px rgba(0,0,0,.25);display:grid;place-items:center;
+  font-size:24px;transition:opacity .3s,transform .3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.envelope.open .to{opacity:0}
+.envelope.open .letter{animation:sacar 1.4s cubic-bezier(.3,.8,.3,1) .5s forwards}
+@keyframes sacar{
+  0%{transform:translateY(0);z-index:2}
+  50%{transform:translateY(-75%) scale(1.02);z-index:2}
+  51%{transform:translateY(-75%) scale(1.02);z-index:7}
+  100%{transform:translateY(0) scale(1.12);z-index:7;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+}
+
+.hint{font-family:var(--f-hand);font-size:24px;color:var(--env);margin:0;text-align:center}
+.btn{font:700 15px var(--f-body);color:var(--night);background:var(--gold);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.envelope.open + .hint{display:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+
+<canvas id="flowers" aria-hidden="true"></canvas>
+<main class="stage">
+  <div class="wrap">
+    <button class="envelope" id="env" aria-label="Abrir la carta para Kay">
+      <div class="back"></div>
+      <div class="letter" aria-live="polite">
+        <h1>Happy Birthday Gordita</h1>
+        <div class="age">¡Felices 17! 🎂</div>
+        <p>Un pequeño detalle para ti. Espero que hoy te la pases bien y recuerda: eres la GOAT. Te quiero mucho 💖</p>
+      </div>
+      <div class="front"></div>
+      <div class="to">Para Kay la GOAT 🐐</div>
+      <div class="flap"></div>
+      <div class="seal">💌</div>
+    </button>
+    <p class="hint" id="hint">Toca el sobre para abrirlo</p>
+    <button class="btn" id="more" hidden>Más flores 🌸</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const env = document.getElementById('env');
+  const more = document.getElementById('more');
+  const cv = document.getElementById('flowers');
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, dpr;
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  addEventListener('resize', resize); resize();
+
+  const palettes = [
+    ['#ff5d8f','#ffd166'],['#ff8fab','#fff3b0'],['#f72585','#ffbe0b'],
+    ['#ffffff','#f7c948'],['#c77dff','#ffe066'],['#ff6b6b','#5a1a3c'],
+    ['#ffafcc','#e85d75'],['#ff9e00','#7b2c3f'],['#a0e7e5','#ff5d8f']
+  ];
+  const flowers = [];   // flores que florecen y se quedan
+  const petals = [];    // pétalos que caen
+  const rnd = (a,b) => a + Math.random()*(b-a);
+
+  function addFlower(x, y, delay){
+    const [petal, center] = palettes[Math.floor(Math.random()*palettes.length)];
+    flowers.push({
+      x, y, r: rnd(14, 38), n: [5,6,8,12][Math.floor(Math.random()*4)],
+      kind: Math.random() < .25 ? 'rose' : 'daisy',
+      petal, center, rot: rnd(0, Math.PI*2), spin: rnd(-.004,.004),
+      t: -delay, life: rnd(0,1)
+    });
+  }
+  function burst(count){
+    for (let i=0;i<count;i++){
+      // más flores en las orillas y abajo, menos detrás de la carta
+      let x = rnd(0, W), y = rnd(0, H);
+      if (Math.abs(x - W/2) < 170 && Math.abs(y - H/2) < 140 && Math.random() < .7) { y = Math.random() < .5 ? rnd(0, H*.2) : rnd(H*.8, H); }
+      addFlower(x, y, reduce ? 0 : rnd(0, 90));
+    }
+    for (let i=0;i<count*.6;i++) petals.push({x:rnd(0,W),y:rnd(-H,0),s:rnd(5,10),vy:rnd(.6,1.6),vx:rnd(-.4,.4),a:rnd(0,6.28),c:palettes[Math.floor(Math.random()*palettes.length)][0]});
+    if (flowers.length > 420) flowers.splice(0, flowers.length - 420);
+  }
+
+  function drawDaisy(f, s){
+    ctx.fillStyle = f.petal;
+    for (let i=0;i<f.n;i++){
+      ctx.save(); ctx.rotate(f.rot + i*2*Math.PI/f.n);
+      ctx.beginPath(); ctx.ellipse(0, -f.r*.55*s, f.r*.22*s, f.r*.55*s, 0, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle = f.center; ctx.beginPath(); ctx.arc(0,0,f.r*.26*s,0,Math.PI*2); ctx.fill();
+  }
+  function drawRose(f, s){
+    for (let k=3;k>=1;k--){
+      ctx.fillStyle = k%2 ? f.petal : shade(f.petal);
+      for (let i=0;i<5;i++){
+        ctx.save(); ctx.rotate(f.rot + i*1.2566 + k);
+        ctx.beginPath(); ctx.arc(f.r*.18*k*s*.5, 0, f.r*.22*k*s, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+  function shade(hex){
+    const n = parseInt(hex.slice(1),16);
+    const r = Math.max(0,(n>>16)-40), g = Math.max(0,((n>>8)&255)-40), b = Math.max(0,(n&255)-40);
+    return `rgb(${r},${g},${b})`;
+  }
+  function drawLeaf(f, s){
+    ctx.fillStyle = '#3f8f5a';
+    ctx.save(); ctx.rotate(f.rot + .8);
+    ctx.beginPath(); ctx.ellipse(f.r*.9*s, 0, f.r*.45*s, f.r*.18*s, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for (const f of flowers){
+      f.t++;
+      if (f.t < 0) continue;
+      const p = Math.min(1, f.t/40);
+      const s = reduce ? 1 : 1 - Math.pow(1-p,3) + Math.sin(p*Math.PI)*.12;
+      f.rot += f.spin;
+      ctx.save(); ctx.translate(f.x, f.y);
+      drawLeaf(f, s);
+      f.kind === 'rose' ? drawRose(f, s) : drawDaisy(f, s);
+      ctx.restore();
+    }
+    for (let i=petals.length-1;i>=0;i--){
+      const p = petals[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y/40)*.5; p.a += .03;
+      if (p.y > H + 20){ petals.splice(i,1); continue; }
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a);
+      ctx.fillStyle = p.c; ctx.globalAlpha = .85;
+      ctx.beginPath(); ctx.ellipse(0,0,p.s,p.s*.55,0,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // unas cuantas flores al inicio, en las esquinas
+  for (let i=0;i<14;i++){ addFlower(rnd(0,W*.18), rnd(H*.75,H), 0); addFlower(rnd(W*.82,W), rnd(H*.75,H), 0); }
+
+  let opened = false;
+  env.addEventListener('click', () => {
+    if (opened) { burst(60); return; }
+    opened = true;
+    env.classList.add('open');
+    env.setAttribute('aria-label', 'Carta abierta: Happy Birthday Gordita');
+    setTimeout(() => { burst(Math.round(Math.min(260, W*H/2600))); more.hidden = false; }, reduce ? 0 : 1300);
+  });
+  more.addEventListener('click', () => burst(90));
+  addEventListener('click', e => {
+    if (!opened || e.target.closest('button')) return;
+    for (let i=0;i<6;i++) addFlower(e.clientX + rnd(-40,40), e.clientY + rnd(-40,40), i*4);
+  });
+})();
+</script>
